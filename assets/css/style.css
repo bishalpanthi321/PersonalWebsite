@@ -1064,6 +1064,9 @@ main {
 .project-img {
   position: relative;
   width: 100%;
+  /* Use a consistent responsive aspect ratio so all project images have the same visual height */
+  aspect-ratio: 16 / 9;
+  /* Fallback for older browsers: keep a sensible fixed height */
   height: 200px;
   border-radius: 16px;
   overflow: hidden;
@@ -1399,7 +1402,9 @@ textarea.form-input::-webkit-resizer {
 
   .project-img,
   .blog-banner-box {
+    /* Keep aspect-ratio for consistent image sizing; allow blog banners to maintain their height where needed */
     height: auto;
+    /* blog banners can be auto, project-img uses aspect-ratio to control height */
   }
 
 }
